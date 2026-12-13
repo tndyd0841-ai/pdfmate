@@ -10,7 +10,8 @@ export type PageEdit =
   | { from: number; rotate?: number; crop?: Margins }
   | { blank: true; like?: number; size?: [number, number]; rotate?: number };
 
-export const MM = 72 / 25.4;
+import { MM } from './units';
+export { MM };
 const A4: [number, number] = [595.28, 841.89];
 
 const norm = (deg: number) => (((Math.round(deg / 90) * 90) % 360) + 360) % 360;
