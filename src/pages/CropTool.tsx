@@ -8,7 +8,8 @@ import { runJob, JobError } from '../lib/runJob';
 import { formatBytes } from '../lib/download';
 import { useSinglePdf } from '../lib/useSinglePdf';
 import { parsePageList, baseName, RangeError_, range } from '../core/ranges';
-import { MM, type PageEdit } from '../core/organize';
+import { MM } from '../core/units';
+import type { PageEdit } from '../core/organize';
 import { errorText } from './SplitTool';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';

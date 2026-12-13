@@ -5,6 +5,8 @@ const LIBS = [
   { name: '@cantoo/pdf-lib (pdf-lib fork)', license: 'MIT', url: 'https://github.com/cantoo-scribe/pdf-lib' },
   { name: 'PDF.js (pdfjs-dist)', license: 'Apache-2.0', url: 'https://github.com/mozilla/pdf.js' },
   { name: 'client-zip', license: 'MIT', url: 'https://github.com/Touffy/client-zip' },
+  { name: '@cantoo/fontkit', license: 'MIT', url: 'https://github.com/cantoo-scribe/fontkit' },
+  { name: 'Noto Sans KR (글꼴 / font)', license: 'SIL OFL 1.1', url: 'https://github.com/notofonts/noto-cjk' },
   { name: 'Lucide Icons (lucide-react)', license: 'ISC', url: 'https://github.com/lucide-icons/lucide' },
   { name: 'TanStack Virtual', license: 'MIT', url: 'https://github.com/TanStack/virtual' },
   { name: 'Tailwind CSS', license: 'MIT', url: 'https://github.com/tailwindlabs/tailwindcss' },

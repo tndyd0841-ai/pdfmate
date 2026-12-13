@@ -246,6 +246,10 @@ export function errorText(code: string, detail: string, t: (k: Key) => string) {
   if (code === 'empty') return t('err_empty');
   if (code === 'cropTooBig') return t('err_cropTooBig') + detail + ')';
   if (code === 'badImage') return t('err_badImage') + detail;
+  if (code === 'badPassword') return t('err_badPassword');
+  if (code === 'notEncrypted') return t('err_notEncrypted');
+  if (code === 'emptyText') return t('err_emptyText');
+  if (code === 'fontLoad' || code === 'needFont') return t('err_fontLoad');
   return t('err_generic') + detail;
 }
 
