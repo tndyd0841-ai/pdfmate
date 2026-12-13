@@ -8,9 +8,13 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "predev": "node scripts/copy-font.mjs",
+    "prebuild": "node scripts/copy-font.mjs",
+    "pretest": "node scripts/copy-font.mjs"
   },
   "dependencies": {
+    "@cantoo/fontkit": "^2.0.12",
     "@cantoo/pdf-lib": "^2.11.1",
     "@tanstack/react-virtual": "^3.14.34",
     "client-zip": "^2.6.0",
@@ -20,6 +24,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@expo-google-fonts/noto-sans-kr": "^0.4.4",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
