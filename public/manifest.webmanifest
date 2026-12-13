@@ -1,0 +1,26 @@
+{
+  "name": "PDFmate - 무료 PDF 도구",
+  "short_name": "PDFmate",
+  "description": "회원가입 없이 무료로 쓰는 PDF 도구. 파일은 서버로 업로드되지 않고 기기 안에서만 처리됩니다.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "ko",
+  "dir": "ltr",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "PDF 분할", "short_name": "분할", "url": "./#/split", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "PDF 합치기", "short_name": "합치기", "url": "./#/merge", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "JPG → PDF", "short_name": "JPG→PDF", "url": "./#/jpg2pdf", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "페이지 정리", "short_name": "페이지 정리", "url": "./#/reorder", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
