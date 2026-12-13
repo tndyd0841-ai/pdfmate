@@ -243,6 +243,9 @@ export function errorText(code: string, detail: string, t: (k: Key) => string) {
   if (code === 'encrypted') return t('err_encrypted');
   if (code === 'invalid') return t('err_invalid');
   if (code === 'memory') return t('err_memory');
+  if (code === 'empty') return t('err_empty');
+  if (code === 'cropTooBig') return t('err_cropTooBig') + detail + ')';
+  if (code === 'badImage') return t('err_badImage') + detail;
   return t('err_generic') + detail;
 }
 
