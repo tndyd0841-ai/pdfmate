@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { Search, Moon, Sun, ShieldCheck, Languages, ArrowLeft, FileStack } from 'lucide-react';
 import { I18nProvider, useI18n } from './i18n';
 import { tools, categories, type Tool } from './tools';
+import { InstallButton, UpdateBanner } from './components/InstallApp';
 
 const SplitTool = lazy(() => import('./pages/SplitTool'));
 const MergeTool = lazy(() => import('./pages/MergeTool'));
@@ -45,6 +46,7 @@ function Header() {
         </a>
         <a href="#/split" className="hidden rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 sm:block dark:hover:bg-slate-800">{lang === 'ko' ? '분할' : 'Split'}</a>
         <a href="#/merge" className="hidden rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 sm:block dark:hover:bg-slate-800">{lang === 'ko' ? '합치기' : 'Merge'}</a>
+        <InstallButton />
         <button onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')} className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800" data-testid="lang">
           <Languages className="size-4" /> {lang === 'ko' ? 'EN' : '한국어'}
         </button>
@@ -90,6 +92,7 @@ function Home() {
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-green-50 px-3 py-1 text-sm text-green-700 dark:bg-green-950 dark:text-green-300">
           <ShieldCheck className="size-4" /> {t('privacyBadge')}
         </p>
+        <div className="mt-4"><InstallButton big /></div>
         <div className="relative mx-auto mt-6 max-w-xl">
           <Search className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-slate-400" />
           <input className="input py-3 pl-10 text-base" placeholder={t('searchPlaceholder')} value={q} onChange={(e) => setQ(e.target.value)} data-testid="search" />
@@ -170,6 +173,7 @@ export default function App() {
         <Header />
         <main className="flex-1"><Router /></main>
         <Footer />
+        <UpdateBanner />
       </div>
     </I18nProvider>
   );
