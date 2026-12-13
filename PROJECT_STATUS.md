@@ -1,5 +1,8 @@
 # PROJECT_STATUS — PDFmate (무료 올인원 PDF 웹사이트)
 
+- 공개 주소: https://tndyd0841-ai.github.io/pdfmate/
+- 저장소: https://github.com/tndyd0841-ai/pdfmate (공개)
+
 마지막 갱신: 2026-12-13
 
 ## 진행 단계
@@ -14,7 +17,7 @@
 | 7 | OCR·추가 기능 검토 | ⏳ |
 | 8 | 대용량 최적화 | 🔶 분할·합치기에는 적용됨, 신규 기능마다 반복 |
 | 9 | PC·모바일 테스트 | 🔶 헤드리스 크롬(PC/모바일 화면) 자동 테스트만 완료, 실기기 미검증 |
-| 10 | 배포 | 🔶 Cloudflare 가입이 "지금은 가입할 수 없음"으로 막혀 GitHub Pages로 우선 배포 (Actions 자동 배포). 하위 경로 /pdfmate/ 환경에서 e2e 35/35 통과 |
+| 10 | 배포 | ✅ GitHub Pages 배포 완료 (2026-12-13). Actions 자동 배포 성공, 실제 사이트에서 30페이지 PDF 10페이지씩 분할 확인. Cloudflare는 가입이 "지금은 가입할 수 없음"으로 막혀 보류 |
 
 ## 기능별 구현 상태
 "완료"는 자동 테스트로 실제 동작을 확인한 기능만 표시한다.
@@ -110,6 +113,6 @@ node scripts/e2e.mjs <폴더>    # 실제 크롬 통합 테스트 35개
 최근 결과: 단위 11/11, 통합 35/35 통과 (2026-12-13)
 
 ## 다음 할 일
-1. 사용자 PC에서 `npm run dev` 실행 확인
-2. GitHub 저장소 생성 → Cloudflare Pages 연결 (사용자 로그인 필요)
+1. (선택) Cloudflare 가입이 되면 같은 저장소를 Cloudflare Pages에 연결
+2. 실제 휴대폰에서 공개 주소로 테스트
 3. 5단계: 페이지 삭제·순서 변경·회전·빈 페이지·자르기, JPG/PNG↔PDF

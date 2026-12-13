@@ -45,6 +45,9 @@ scripts/         테스트 PDF 생성기, Node 벤치마크, Playwright e2e
   (e2e 는 Linux + /usr/bin/google-chrome 기준으로 작성됨)
 
 ## 배포
+공개 주소: https://tndyd0841-ai.github.io/pdfmate/ · 저장소: https://github.com/tndyd0841-ai/pdfmate
+**GitHub 저장소가 기준(원본)이다.** 첫 업로드는 웹 업로드로 했기 때문에 로컬 .git 기록과 GitHub 기록이 다르다. 이어서 작업할 때는 GitHub에서 새로 clone 해서 시작할 것.
+(이 환경들에서는 git push 가 막혀 있어, 파일 반영은 사용자 크롬에서 GitHub 웹 업로드로 했다.)
 현재: GitHub Pages. main 에 push 하면 `.github/workflows/deploy.yml` 이 테스트→빌드→배포를 자동 실행.
 `vite.config.ts` 의 `base: './'` 덕분에 하위 경로(/pdfmate/)에서도 동작. GitHub Pages는 헤더 설정이 안 되므로 CSP 는 index.html 의 meta 태그로 적용.
 대안(사용자 가입 후): Cloudflare Pages: 빌드 명령 `npm run build`, 출력 폴더 `dist`. 해시 라우팅(#/split)이라 별도 리다이렉트 설정 불필요.
