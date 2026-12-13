@@ -10,6 +10,11 @@ const OrganizeTool = lazy(() => import('./pages/OrganizeTool'));
 const CropTool = lazy(() => import('./pages/CropTool'));
 const ImagesToPdf = lazy(() => import('./pages/ImagesToPdf'));
 const PdfToImages = lazy(() => import('./pages/PdfToImages'));
+const PageNumberTool = lazy(() => import('./pages/StampTools').then((m) => ({ default: m.PageNumberTool })));
+const WatermarkTool = lazy(() => import('./pages/StampTools').then((m) => ({ default: m.WatermarkTool })));
+const ProtectTool = lazy(() => import('./pages/SecurityTools').then((m) => ({ default: m.ProtectTool })));
+const UnlockTool = lazy(() => import('./pages/SecurityTools').then((m) => ({ default: m.UnlockTool })));
+const InfoTool = lazy(() => import('./pages/SecurityTools').then((m) => ({ default: m.InfoTool })));
 
 /** 해시 라우팅 (#/split). 서버 설정 없이 정적 호스팅에서 바로 동작 */
 function useRoute() {
@@ -145,6 +150,11 @@ function Router() {
   else if (r === 'crop') page = <CropTool />;
   else if (r === 'jpg2pdf' || r === 'png2pdf') page = <ImagesToPdf key={r} kind={r === 'jpg2pdf' ? 'jpg' : 'png'} />;
   else if (r === 'pdf2jpg' || r === 'pdf2png') page = <PdfToImages key={r} kind={r === 'pdf2jpg' ? 'jpg' : 'png'} />;
+  else if (r === 'pagenum') page = <PageNumberTool />;
+  else if (r === 'watermark') page = <WatermarkTool />;
+  else if (r === 'protect') page = <ProtectTool />;
+  else if (r === 'unlock') page = <UnlockTool />;
+  else if (r === 'info' || r === 'metadata') page = <InfoTool key={r} focus={r} />;
   else if (r === 'privacy' || r === 'licenses') page = <InfoPages page={r} />;
   else {
     const tool = tools.find((x) => x.id === r);
