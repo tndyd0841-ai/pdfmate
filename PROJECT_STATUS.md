@@ -2,6 +2,8 @@
 
 - 공개 주소: https://tndyd0841-ai.github.io/pdfmate/
 - 저장소: https://github.com/tndyd0841-ai/pdfmate (공개)
+- 설치형 앱(PWA): 사이트의 "앱 설치" 버튼 (안드로이드·PC 크롬/엣지는 바로 설치, 아이폰은 Safari 공유 → 홈 화면에 추가). 오프라인 실행 지원
+- 도메인: 사용자 결정으로 무료 github.io 주소 유지 (2026-12-13). 앱스토어 등록은 하지 않음 (플레이 25달러·애플 연 99달러 비용)
 
 마지막 갱신: 2026-12-13
 
@@ -58,6 +60,16 @@
 | 개별 다운로드 / 전체 ZIP | ✅ PC 크롬·엣지는 저장 위치 선택 후 디스크로 직접 스트리밍 |
 | 진행률 / 취소 | ✅ 취소 시 워커 종료로 메모리 즉시 해제 |
 | 원본 품질 유지 | ✅ 페이지를 재압축하지 않고 그대로 복사 |
+
+## 설치형 앱 (PWA)
+| 항목 | 상태 |
+|---|---|
+| 크롬 설치 가능 판정 (CDP getInstallabilityErrors) | ✅ 오류 없음 |
+| 매니페스트·아이콘(192/512/maskable/apple-touch) | ✅ |
+| 오프라인: 첫 화면, 분할, 다른 기능 화면, 한글 워터마크(한 번 써서 글꼴 저장된 뒤) | ✅ |
+| 새 버전 알림 → 새로고침 시 적용, 이전 저장본 삭제 | ✅ (작업 중 갑자기 바뀌지 않도록 사용자가 누를 때만 적용) |
+| 아이폰 설치 안내 | ✅ 화면 에뮬레이션만, 실기기 미검증 |
+| 바로가기(분할·합치기·JPG→PDF·페이지 정리) | ✅ 매니페스트에 등록 |
 
 ## 성능 측정 (실측, 헤드리스 Chrome / Linux, 2코어, 8GB RAM)
 테스트 파일: 페이지마다 다른 JPEG(약 415KB)를 넣은 스캔본 형태의 PDF. 작업: 50페이지씩 분할 후 ZIP 다운로드.
@@ -120,10 +132,11 @@ npm test                      # 단위 테스트 (vitest, 11개)
 npm run build && npm run preview
 node scripts/gen-test-pdfs.mjs <폴더> 50 100 200 300 400   # 테스트용 대용량 PDF 생성 (n0~n7.jpg 필요)
 node scripts/e2e.mjs <폴더>    # 실제 크롬 통합 테스트 35개
+node scripts/e2e-pwa.mjs <폴더>   # PWA 18개 (npm run build 후, 포트 8188 사용)
 node scripts/e2e-stage6.mjs <폴더>  # 6단계 21개 (enc.pdf: qpdf --encrypt user1 owner1 256 -- scan_50MB_123p.pdf enc.pdf)
 node scripts/e2e-stage5.mjs <폴더>  # 5단계(정리·자르기·이미지) 16개 (text_30p.pdf 필요: gen-test-pdfs.mjs <폴더> text 30)
 ```
-최근 결과: 단위 30/30, 통합 35/35 + 5단계 16/16 + 6단계 21/21 통과 (2026-12-13)
+최근 결과: 단위 30/30, 통합 35/35 + 5단계 16/16 + 6단계 21/21 + PWA 18/18 통과 (2026-12-13)
 
 ## 다음 할 일
 1. (선택) Cloudflare 가입이 되면 같은 저장소를 Cloudflare Pages에 연결

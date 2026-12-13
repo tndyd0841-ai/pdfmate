@@ -31,6 +31,10 @@ src/pages/       SplitTool, MergeTool, OrganizeTool(+VirtualGrid, RotThumb), Cro
 src/lib/useSinglePdf.ts  PDF 1개 선택·미리보기 공통 훅
 src/lib/useEditJob.ts    결과 1개짜리 워커 작업 공통 훅
 src/pages/StampTools.tsx 페이지 번호·워터마크, SecurityTools.tsx 암호·잠금 해제·정보/메타데이터
+src/lib/pwa.ts           서비스 워커 등록·설치 버튼·새 버전 알림 / src/components/InstallApp.tsx 설치 버튼·안내 창·업데이트 배너
+src/sw-template.js       서비스 워커 원본. vite.config.ts 의 serviceWorker() 플러그인이 빌드 결과 목록을 채워 dist/sw.js 생성
+                         새 화면(lazy chunk)을 추가해도 자동으로 오프라인 목록에 들어감. public 파일을 추가하면 vite.config.ts publicFiles 에 추가할 것
+public/manifest.webmanifest, public/icons/  앱 이름·아이콘·바로가기
 public/fonts/            Noto Sans KR (OFL) — 워터마크에 한글이 있을 때만 워커가 fetch
 알아둘 점: @cantoo/pdf-lib 로 복호화한 문서는 원본 XRef/암호 사전이 남아 다시 '암호화됨'으로 저장됨 → edit.ts unlock() 에서 제거함
 src/tools.ts     메인 화면 기능 목록 (status 로 활성/준비 중 관리)
