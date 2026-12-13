@@ -1,0 +1,8 @@
+# Cloudflare Pages 보안 헤더
+# connect-src 'self' : 페이지가 외부 서버로 데이터를 보낼 수 없도록 브라우저 차원에서 차단 (파일 외부 전송 방지)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
