@@ -29,3 +29,7 @@ testpdfs/
 
 # 전송용 압축 파일
 *.tar.gz
+
+# 빌드 때 npm 패키지에서 복사되는 글꼴 (scripts/copy-font.mjs)
+public/fonts/*.ttf
+!src/core/fixtures/*.pdf
