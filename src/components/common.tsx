@@ -14,7 +14,7 @@ export function isPdfFile(f: File) {
 }
 
 /** 대형 파일 선택 버튼 + 드래그 앤 드롭 영역 */
-export function FileDrop({ multiple, onFiles }: { multiple?: boolean; onFiles: (files: File[]) => void }) {
+export function FileDrop({ multiple, onFiles, accept = 'application/pdf,.pdf', label }: { multiple?: boolean; onFiles: (files: File[]) => void; accept?: string; label?: string }) {
   const { t } = useI18n();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -26,11 +26,11 @@ export function FileDrop({ multiple, onFiles }: { multiple?: boolean; onFiles: (
       className={`flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-14 text-center transition-colors ${over ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40' : 'border-slate-300 dark:border-slate-700'}`}
     >
       <button className="btn-primary px-10 py-5 text-lg shadow-lg shadow-blue-600/20" onClick={() => input.current?.click()}>
-        <Upload className="size-6" /> {multiple ? t('selectPdfs') : t('selectPdf')}
+        <Upload className="size-6" /> {label ?? (multiple ? t('selectPdfs') : t('selectPdf'))}
       </button>
       <p className="text-slate-500 hidden sm:block">{t('orDrop')}</p>
       <p className="text-sm text-slate-400">{isMobile() ? t('maxSizeMobile') : t('maxSize')}</p>
-      <input ref={input} type="file" accept="application/pdf,.pdf" multiple={multiple} className="hidden" data-testid="file-input"
+      <input ref={input} type="file" accept={accept} multiple={multiple} className="hidden" data-testid="file-input"
         onChange={(e) => { onFiles([...(e.target.files ?? [])]); e.target.value = ''; }} />
     </div>
   );
