@@ -3,19 +3,21 @@
 // 취소는 메인 스레드에서 worker.terminate() 로 즉시 처리한다 (메모리도 함께 해제됨).
 import { openPdf, splitByGroups, splitBySize, mergePdfs, PdfOpError } from '../core/pdfOps';
 import { organize, imagesToPdf, OrganizeError } from '../core/organize';
+import { addPageNumbers, addWatermark, stripMetadata, protect, unlock, needsUnicodeFont, EditError } from '../core/edit';
 import type { WorkerIn, WorkerOut } from '../lib/workerTypes';
 
 const post = (m: WorkerOut, transfer: Transferable[] = []) => (self as unknown as DedicatedWorkerGlobalScope).postMessage(m, transfer);
 
 class OrganizeErrorLike extends Error {
-  code: 'badImage';
+  code: 'badImage' | 'fontLoad';
   detail: string;
-  constructor(code: 'badImage', detail: string) { super(code); this.code = code; this.detail = detail; }
+  constructor(code: 'badImage' | 'fontLoad', detail: string) { super(code); this.code = code; this.detail = detail; }
 }
 
 function toError(e: unknown): WorkerOut {
   if (e instanceof OrganizeErrorLike) return { type: 'error', code: e.code, detail: e.detail };
   if (e instanceof PdfOpError || e instanceof OrganizeError) return { type: 'error', code: e.code, detail: e.detail };
+  if (e instanceof EditError) return { type: 'error', code: e.code, detail: '' };
   const msg = String((e as Error)?.message ?? e);
   if (e instanceof RangeError || /allocation|out of memory|Invalid array length|Invalid typed array length/i.test(msg)) return { type: 'error', code: 'memory', detail: msg };
   return { type: 'error', code: 'generic', detail: msg.slice(0, 300) };
@@ -56,6 +58,30 @@ self.onmessage = async (ev: MessageEvent<WorkerIn>) => {
       let bytes: Uint8Array;
       try { bytes = await imagesToPdf(inputs, msg.options, (d, t) => post({ type: 'progress', done: d, total: t })); }
       catch (e) { if (e instanceof OrganizeError) throw e; throw new OrganizeErrorLike('badImage', String((e as Error)?.message ?? e).slice(0, 120)); }
+      post({ type: 'file', index: 0, group: [], bytes, oversize: false }, [bytes.buffer as ArrayBuffer]);
+      post({ type: 'done' });
+    } else if (msg.type === 'edit') {
+      const op = msg.op;
+      const step = (done: number, note?: string) => post({ type: 'progress', done, total: 3, note });
+      step(0, 'read');
+      const bytesIn = await msg.file.arrayBuffer();
+      const doc = op.kind === 'unlock' ? await unlock(bytesIn, op.password) : await openPdf(bytesIn);
+      step(1, 'apply');
+      if (op.kind === 'pageNumbers') await addPageNumbers(doc, op.options);
+      else if (op.kind === 'watermark') {
+        let font: Uint8Array | undefined;
+        if (needsUnicodeFont(op.options.text)) {
+          step(1, 'font');
+          // 한글 글꼴은 같은 사이트(정적 파일)에서만 불러온다. 브라우저 캐시에 남아 두 번째부터는 빠름
+          const res = await fetch(msg.fontUrl).catch(() => null);
+          if (!res || !res.ok) throw new OrganizeErrorLike('fontLoad', String(res?.status ?? 'network'));
+          font = new Uint8Array(await res.arrayBuffer());
+        }
+        await addWatermark(doc, op.options, font);
+      } else if (op.kind === 'strip') stripMetadata(doc);
+      else if (op.kind === 'protect') protect(doc, op.userPassword, op.ownerPassword, op.permissions);
+      step(2, 'save');
+      const bytes = await doc.save({ useObjectStreams: true });
       post({ type: 'file', index: 0, group: [], bytes, oversize: false }, [bytes.buffer as ArrayBuffer]);
       post({ type: 'done' });
     }
