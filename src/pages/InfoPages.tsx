@@ -44,11 +44,12 @@ export default function InfoPages({ page }: { page: 'privacy' | 'licenses' }) {
           <p>서비스는 회원가입·로그인 기능이 없으며, 이름·이메일 등 개인정보를 수집하지 않습니다. 광고나 방문자 분석 도구도 사용하지 않습니다.</p>
           <h2 className="pt-2 text-lg font-semibold">3. 기기에 저장되는 정보</h2>
           <p>화면 테마(라이트/다크)와 언어 설정만 이용자 브라우저의 로컬 저장소에 저장됩니다. 처리 결과 파일은 브라우저 메모리에 임시로 존재하며, 페이지를 닫거나 "처음부터 다시"를 누르면 삭제됩니다.</p>
+          <p>인터넷 없이도 쓸 수 있도록(앱 설치·오프라인 사용) 사이트 자체의 프로그램 파일과 한글 글꼴을 브라우저 저장소에 보관합니다. 여기에 이용자의 PDF나 이미지 파일은 저장되지 않습니다. 브라우저의 사이트 데이터 삭제 또는 앱 삭제로 지울 수 있습니다.</p>
           <h2 className="pt-2 text-lg font-semibold">4. 호스팅 사업자의 접속 기록</h2>
           <p>사이트는 Cloudflare Pages에서 제공됩니다. 웹사이트를 불러올 때 Cloudflare가 보안과 서비스 운영을 위해 IP 주소 등 일반적인 접속 기록을 처리할 수 있으며, 이는 Cloudflare의 개인정보처리방침을 따릅니다. 이 기록에 이용자의 파일은 포함되지 않습니다.</p>
           <h2 className="pt-2 text-lg font-semibold">5. 문의</h2>
           <p>개인정보 관련 문의는 사이트의 GitHub 저장소 이슈를 통해 접수할 수 있습니다.</p>
-          <p className="text-sm text-slate-500">시행일: 2026년 12월 13일</p>
+          <p className="text-sm text-slate-500">시행일: 2026년 12월 13일 (오프라인 저장 안내 추가)</p>
         </>
       ) : (
         <>
@@ -56,6 +57,7 @@ export default function InfoPages({ page }: { page: 'privacy' | 'licenses' }) {
           <p><b>File processing.</b> Files you select are processed only inside your browser. Files, their contents and names are never sent to or stored on our servers or third parties. A Content-Security-Policy blocks outbound data connections.</p>
           <p><b>Data collected.</b> No accounts, no personal data, no ads or analytics.</p>
           <p><b>Stored on your device.</b> Only theme and language preferences (localStorage). Results live temporarily in browser memory and are discarded when you leave or start over.</p>
+          <p><b>Offline use.</b> The site's own program files and font are cached so it works offline and as an installed app. Your PDFs and images are never cached. Clear site data or uninstall the app to remove them.</p>
           <p><b>Hosting.</b> The site is served by Cloudflare Pages, which may process standard access logs (e.g. IP address) under its own privacy policy. Your files are never part of these logs.</p>
           <p className="text-sm text-slate-500">Effective: December 13, 2026</p>
         </>
