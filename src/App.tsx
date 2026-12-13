@@ -6,6 +6,10 @@ import { tools, categories, type Tool } from './tools';
 const SplitTool = lazy(() => import('./pages/SplitTool'));
 const MergeTool = lazy(() => import('./pages/MergeTool'));
 const InfoPages = lazy(() => import('./pages/InfoPages'));
+const OrganizeTool = lazy(() => import('./pages/OrganizeTool'));
+const CropTool = lazy(() => import('./pages/CropTool'));
+const ImagesToPdf = lazy(() => import('./pages/ImagesToPdf'));
+const PdfToImages = lazy(() => import('./pages/PdfToImages'));
 
 /** 해시 라우팅 (#/split). 서버 설정 없이 정적 호스팅에서 바로 동작 */
 function useRoute() {
@@ -137,6 +141,10 @@ function Router() {
   else if (r === 'split') page = <SplitTool key="split" />;
   else if (r === 'extract') page = <SplitTool key="extract" initialMode="extract" />;
   else if (r === 'merge') page = <MergeTool />;
+  else if (r === 'delete' || r === 'reorder' || r === 'rotate' || r === 'blank') page = <OrganizeTool key={r} focus={r} />;
+  else if (r === 'crop') page = <CropTool />;
+  else if (r === 'jpg2pdf' || r === 'png2pdf') page = <ImagesToPdf key={r} kind={r === 'jpg2pdf' ? 'jpg' : 'png'} />;
+  else if (r === 'pdf2jpg' || r === 'pdf2png') page = <PdfToImages key={r} kind={r === 'pdf2jpg' ? 'jpg' : 'png'} />;
   else if (r === 'privacy' || r === 'licenses') page = <InfoPages page={r} />;
   else {
     const tool = tools.find((x) => x.id === r);

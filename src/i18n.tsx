@@ -85,6 +85,9 @@ const dict = {
   err_memory: { ko: '기기 메모리가 부족해 처리하지 못했습니다. 다른 탭과 앱을 닫거나, PC에서 시도해 보세요.', en: 'Ran out of memory. Close other tabs/apps or try on a computer.' },
   err_range: { ko: '페이지 범위를 확인해 주세요: ', en: 'Check the page range: ' },
   err_generic: { ko: '처리 중 오류가 발생했습니다: ', en: 'An error occurred: ' },
+  err_empty: { ko: '결과에 남는 페이지가 없습니다. 최소 1페이지는 있어야 합니다.', en: 'No pages left. Keep at least one page.' },
+  err_cropTooBig: { ko: '자르기 여백이 페이지보다 큽니다. 여백을 줄여 주세요. (페이지 ', en: 'Crop margins are larger than the page. Reduce them. (page ' },
+  err_badImage: { ko: 'JPG 또는 PNG 이미지만 변환할 수 있습니다. 손상되었거나 지원하지 않는 형식입니다: ', en: 'Only JPG or PNG images are supported. Damaged or unsupported: ' },
   err_noSelection: { ko: '추출할 페이지를 선택하세요.', en: 'Select pages to extract.' },
   err_mobileLimit: { ko: '휴대폰·태블릿에서는 150MB 이하 파일만 처리할 수 있습니다 (선택한 파일: {size}). 더 큰 파일은 PC에서 이용해 주세요.', en: 'Phones and tablets support files up to 150MB (selected: {size}). Please use a computer for larger files.' },
   err_mobileLimitTotal: { ko: '휴대폰·태블릿에서는 합계 150MB까지 합칠 수 있습니다 (현재 합계: {size}). 파일을 줄이거나 PC에서 이용해 주세요.', en: 'Phones and tablets can merge up to 150MB in total (current: {size}). Remove files or use a computer.' },
@@ -119,3 +122,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const useI18n = () => useContext(I18n);
+
+/** 화면 전용 짧은 문구용: L('한국어', 'English') */
+// eslint-disable-next-line react-refresh/only-export-components
+export function useL() {
+  const { lang } = useContext(I18n);
+  return (ko: string, en: string) => (lang === 'ko' ? ko : en);
+}
