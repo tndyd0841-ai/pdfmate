@@ -16,6 +16,8 @@
 src/core/        순수 로직 (UI 없음, Node 테스트 가능)
   ranges.ts      범위 해석, 분할 그룹, 파일명 규칙
   pdfOps.ts      분할(그룹/용량), 병합 — @cantoo/pdf-lib
+  organize.ts    페이지 정리(삭제·순서·회전·빈 페이지·자르기), 이미지→PDF(EXIF 보정)
+  fixtures/      단위 테스트용 이미지
   core.test.ts   vitest 단위 테스트
 src/workers/pdf.worker.ts   PDF 처리 워커 (작업마다 새로 만들고 terminate)
 src/lib/
@@ -23,7 +25,8 @@ src/lib/
   preview.ts     PDF.js 범위 로딩 미리보기 (File.slice)
   download.ts    개별/ZIP 다운로드 (client-zip, showSaveFilePicker 스트리밍)
 src/components/  FileDrop, ProgressPanel, ResultList, PageGrid(가상 스크롤)
-src/pages/       SplitTool, MergeTool, InfoPages(개인정보·라이선스)
+src/pages/       SplitTool, MergeTool, OrganizeTool(+VirtualGrid, RotThumb), CropTool, ImagesToPdf, PdfToImages, InfoPages
+src/lib/useSinglePdf.ts  PDF 1개 선택·미리보기 공통 훅
 src/tools.ts     메인 화면 기능 목록 (status 로 활성/준비 중 관리)
 src/i18n.tsx     한/영 문구 사전
 public/_headers  Cloudflare Pages 보안 헤더 (CSP)
@@ -35,7 +38,7 @@ scripts/         테스트 PDF 생성기, Node 벤치마크, Playwright e2e
 2. `workerTypes.ts` 에 메시지 타입, `pdf.worker.ts` 에 처리 추가
 3. `src/pages/` 에 화면 작성, `App.tsx` 라우터에 연결, `tools.ts` 상태를 `ready` 로
 4. `scripts/e2e.mjs` 에 시나리오 추가
-5. 문구는 `i18n.tsx` 에 한/영 모두 추가
+5. 문구는 `i18n.tsx` 에 한/영 모두 추가 (화면 전용 짧은 문구는 `useL()('한국어','English')`)
 
 ## 명령어
 - `npm run dev` 개발 서버 (http://localhost:5173)
