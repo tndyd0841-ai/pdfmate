@@ -1,0 +1,50 @@
+# CLAUDE.md — 작업 재개용 안내
+
+이 프로젝트를 이어서 개발할 때 먼저 `PROJECT_STATUS.md` 를 읽을 것.
+
+## 프로젝트 원칙 (사용자 요구사항)
+- 개발비·운영비 0원. 유료 API·라이브러리 금지. 유료 결제나 외부 계정 권한이 필요하면 반드시 사용자에게 먼저 확인.
+- 사용자 PDF는 절대 서버로 보내지 않는다. 모든 처리는 브라우저(Web Worker) 안에서. 외부 API 호출 금지.
+- 회원가입·횟수 제한·워터마크 없음. 한국어 기본, 영어 전환.
+- 작동하지 않는 기능을 완료로 표시하지 않는다. 미완성 기능은 tools.ts 에서 `status: 'planned'` 로 둔다.
+- 휴대폰·태블릿은 파일당(합치기는 합계) 150MB 제한 — `MOBILE_MAX_BYTES` (common.tsx).
+- 400MB가 모든 환경에서 된다고 검증 없이 주장하지 않는다. 측정값은 PROJECT_STATUS.md 에 기록.
+- 기능을 추가·수정하면 단위 테스트와 e2e 를 다시 돌려 기존 기능을 확인하고 PROJECT_STATUS.md 를 갱신.
+
+## 구조
+```
+src/core/        순수 로직 (UI 없음, Node 테스트 가능)
+  ranges.ts      범위 해석, 분할 그룹, 파일명 규칙
+  pdfOps.ts      분할(그룹/용량), 병합 — @cantoo/pdf-lib
+  core.test.ts   vitest 단위 테스트
+src/workers/pdf.worker.ts   PDF 처리 워커 (작업마다 새로 만들고 terminate)
+src/lib/
+  runJob.ts      워커 실행·진행률·취소
+  preview.ts     PDF.js 범위 로딩 미리보기 (File.slice)
+  download.ts    개별/ZIP 다운로드 (client-zip, showSaveFilePicker 스트리밍)
+src/components/  FileDrop, ProgressPanel, ResultList, PageGrid(가상 스크롤)
+src/pages/       SplitTool, MergeTool, InfoPages(개인정보·라이선스)
+src/tools.ts     메인 화면 기능 목록 (status 로 활성/준비 중 관리)
+src/i18n.tsx     한/영 문구 사전
+public/_headers  Cloudflare Pages 보안 헤더 (CSP)
+scripts/         테스트 PDF 생성기, Node 벤치마크, Playwright e2e
+```
+
+## 새 기능 추가 방법
+1. `src/core/` 에 순수 함수 + 단위 테스트 작성
+2. `workerTypes.ts` 에 메시지 타입, `pdf.worker.ts` 에 처리 추가
+3. `src/pages/` 에 화면 작성, `App.tsx` 라우터에 연결, `tools.ts` 상태를 `ready` 로
+4. `scripts/e2e.mjs` 에 시나리오 추가
+5. 문구는 `i18n.tsx` 에 한/영 모두 추가
+
+## 명령어
+- `npm run dev` 개발 서버 (http://localhost:5173)
+- `npm test` 단위 테스트
+- `npm run build` 타입검사 + 빌드 → `dist/`
+- e2e: `npm run build && npx vite preview` 후 `node scripts/e2e.mjs <테스트PDF폴더>`
+  (e2e 는 Linux + /usr/bin/google-chrome 기준으로 작성됨)
+
+## 배포
+현재: GitHub Pages. main 에 push 하면 `.github/workflows/deploy.yml` 이 테스트→빌드→배포를 자동 실행.
+`vite.config.ts` 의 `base: './'` 덕분에 하위 경로(/pdfmate/)에서도 동작. GitHub Pages는 헤더 설정이 안 되므로 CSP 는 index.html 의 meta 태그로 적용.
+대안(사용자 가입 후): Cloudflare Pages: 빌드 명령 `npm run build`, 출력 폴더 `dist`. 해시 라우팅(#/split)이라 별도 리다이렉트 설정 불필요.

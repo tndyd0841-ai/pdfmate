@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="회원가입 없이 무료로 쓰는 PDF 도구. 파일은 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다." />
+    <meta name="theme-color" content="#2563eb" />
+    <!-- 보안 정책: 외부 서버로의 데이터 전송 차단 (GitHub Pages는 헤더 설정이 안 되므로 meta 로 적용) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <title>PDFmate - 무료 PDF 도구</title>
+    <script src="./theme.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
